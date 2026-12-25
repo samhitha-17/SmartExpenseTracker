@@ -64,10 +64,10 @@ public class ExpenseTracker extends JFrame {
         JPanel cards = new JPanel(new GridLayout(1, 4, 12, 12));
         cards.setBackground(bg);
 
-        totalLabel = new JLabel("₹0");
-        monthlyLabel = new JLabel("₹0");
-        budgetLabel = new JLabel("₹0");
-        remainingLabel = new JLabel("₹0");
+        totalLabel = new JLabel("\u20B9");
+        monthlyLabel = new JLabel("\u20B9");
+        budgetLabel = new JLabel("\u20B9");
+        remainingLabel = new JLabel("\u20B9");
 
         cards.add(createCard("Total Expenses", totalLabel, purple));
         cards.add(createCard("This Month", monthlyLabel, peach));
@@ -332,10 +332,10 @@ public class ExpenseTracker extends JFrame {
         double monthly = getMonthlyTotal();
         double budget = getBudget();
 
-        totalLabel.setText("₹" + total);
-        monthlyLabel.setText("₹" + monthly);
-        budgetLabel.setText("₹" + budget);
-        remainingLabel.setText("₹" + (budget - monthly));
+        totalLabel.setText("\u20B9" + total);
+        monthlyLabel.setText("\u20B9" + monthly);
+        budgetLabel.setText("\u20B9" + budget);
+        remainingLabel.setText("\u20B9" + (budget - monthly));
 
         chart.updateData(getCategoryData());
     }
@@ -539,9 +539,9 @@ public class ExpenseTracker extends JFrame {
             this,
             "MONTHLY SUMMARY\n\n" +
             "Month: " + YearMonth.now() +
-            "\nTotal Spent: ₹" + total +
-            "\nBudget: ₹" + budget +
-            "\nRemaining: ₹" + (budget - total)
+            "\nTotal Spent: \u20B9" + total +
+            "\nBudget: \u20B9" + budget +
+            "\nRemaining: \u20B9" + (budget - total)
         );
     }
 
@@ -555,7 +555,7 @@ public class ExpenseTracker extends JFrame {
 
         for (String key : data.keySet()) {
             result.append(key)
-                  .append(": ₹")
+                  .append(": \u20B9")
                   .append(data.get(key))
                   .append("\n");
         }
@@ -573,8 +573,8 @@ public class ExpenseTracker extends JFrame {
             JOptionPane.showMessageDialog(
                 this,
                 "Monthly Budget Exceeded!\n" +
-                "Spent: ₹" + total +
-                "\nBudget: ₹" + budget
+                "Spent: \u20B9" + total +
+                "\nBudget: \u20B9" + budget
             );
         }
     }
