@@ -713,10 +713,11 @@ protected void paintComponent(Graphics g) {
             );
 
         } catch (Exception e) {
-    e.printStackTrace();
-    JOptionPane.showMessageDialog(this,
-        "Error: " + e.getMessage());
-}
+
+            JOptionPane.showMessageDialog(
+                this, "Error exporting CSV: " + e.getMessage()
+            );
+        }
     }
 }
 

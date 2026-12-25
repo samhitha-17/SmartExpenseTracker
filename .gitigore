@@ -1,0 +1,9 @@
+
+# Java compiled files
+*.class
+
+# SQLite database files
+expenses.db
+*.db
+*.sqlite
+*.sqlite3

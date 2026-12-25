@@ -1,27 +1,10 @@
 import java.sql.*;
-import java.io.File;
 
 public class DBConnection {
 
     public static Connection connect() {
         try {
-            String appData = System.getenv("APPDATA");
-
-            if (appData == null || appData.isEmpty()) {
-                appData = System.getProperty("user.home");
-            }
-
-            File folder = new File(appData, "SmartExpenseTracker");
-
-            if (!folder.exists()) {
-                folder.mkdirs();
-            }
-
-            File dbFile = new File(folder, "expenses.db");
-
-            Connection con = DriverManager.getConnection(
-                "jdbc:sqlite:" + dbFile.getAbsolutePath()
-            );
+            Connection con = DriverManager.getConnection("jdbc:sqlite:expenses.db");
 
             Statement st = con.createStatement();
 
@@ -39,7 +22,8 @@ public class DBConnection {
             return con;
 
         } catch (Exception e) {
-            throw new RuntimeException("Database connection failed", e);
+            System.out.println(e);
+            return null;
         }
     }
 }
